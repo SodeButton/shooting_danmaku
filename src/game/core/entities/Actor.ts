@@ -76,7 +76,7 @@ export abstract class Actor extends Phaser.Physics.Arcade.Sprite {
 	 */
 	addComponent<T extends IComponent>(component: T): T {
 		this.components.push(component);
-		component.init?.();
+		component.init?.(this);
 		return component;
 	}
 
